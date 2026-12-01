@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Incas - Emiliano</title>
+<style>
+body{font-family:Arial;background:#fff8e1;padding:20px;max-width:700px;margin:auto}
+h1{text-align:center;color:#8d4e00}
+.pregunta{background:white;padding:15px;border-radius:12px;margin:15px 0;box-shadow:0 2px 5px #ccc}
+button{background:#ff9800;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:18px;width:100%;cursor:pointer}
+#resultado{font-size:22px;text-align:center;margin-top:20px;font-weight:bold}
+label{display:block;margin:8px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🏔️ Quiz Incas - 4° Básico</h1>
+<p>¡Vamos Emiliano! Marca tu respuesta.</p>
+
+<div id="quiz"></div>
+<button onclick="corregir()">Ver mi nota</button>
+<div id="resultado"></div>
+
+<script>
+const preguntas=[
+{q:"¿Qué significa Tahuantinsuyo?",o:["La casa del Sol","Las cuatro regiones","El camino largo"],c:1},
+{q:"¿Cuál era la capital del Tahuantinsuyo?",o:["Cusco","Lima","Machu Picchu"],c:0},
+{q:"¿Cómo se llamaba la región del NORTE?",o:["Collasuyo","Chinchaysuyo","Antisuyo"],c:1},
+{q:"¿Cómo se llamaba la región del SUR que llegaba a Chile?",o:["Contisuyo","Chinchaysuyo","Collasuyo"],c:2},
+{q:"¿Cómo se llamaba la región del ESTE, hacia la selva?",o:["Antisuyo","Contisuyo","Chinchaysuyo"],c:0},
+{q:"¿Cómo se llamaba la región del OESTE, hacia la costa?",o:["Contisuyo","Antisuyo","Collasuyo"],c:0},
+{q:"¿Quién era Inti?",o:["La Luna","La Tierra","El Sol, daba vida y paz"],c:2},
+{q:"¿A quién protegía Mama Quilla?",o:["A las mujeres","A los soldados","A los chasquis"],c:0},
+{q:"¿Quién creó el universo según los incas?",o:["Inti","Viracocha","Pachamama"],c:1},
+{q:"¿Qué daba Pachamama?",o:["Mensajes","Fertilidad a la Tierra","Lluvia"],c:1},
+{q:"¿Para los incas Machu Picchu era?",o:["Una ruina y un museo","Un lugar vivo y sagrado","Solo un lugar turístico"],c:1},
+{q:"¿Cómo se llamaba la túnica de los hombres?",o:["Anacu","Uncu","Lliclla"],c:1},
+{q:"¿Cómo se llamaba el vestido de las mujeres?",o:["Uncu","Chumpi","Anacu"],c:2},
+{q:"¿Qué llevaba el Sapa Inca en la cabeza?",o:["Un gorro de lana","La mascaypacha, cinta roja con plumas","Una corona de cartón"],c:1},
+{q:"Si trabajo obligado para el imperio, ¿qué es?",o:["Ayni","Minka","Mita"],c:2},
+{q:"Si ayudo a mi vecino y él me ayuda después, ¿qué es?",o:["Mita","Minka","Ayni"],c:2},
+{q:"¿Para qué servían los quipus?",o:["Para pescar","Para contar con nudos en cuerdas de colores","Para escribir cartas"],c:1},
+{q:"¿Cómo eran las piedras incas?",o:["Con mucho cemento","Encajaban sin cemento y resistían sismos","Eran de madera"],c:1},
+{q:"¿Qué palabras en quechua usamos hoy?",o:["Computador, celular","Cancha, poncho, palta, choclo, carpa","Mesa, silla, cama"],c:1},
+{q:"¿Qué alimentos incas comemos hoy?",o:["Papa, maíz y quinua","Pizza y hamburguesa","Arroz y fideos"],c:0},
+];
+let html="";
+preguntas.forEach((p,i)=>{
+html+=`<div class="pregunta"><b>${i+1}. ${p.q}</b>`;
+p.o.forEach((op,j)=>{html+=`<label><input type="radio" name="p${i}" value="${j}"> ${op}</label>`});
+html+=`</div>`;
+});
+document.getElementById("quiz").innerHTML=html;
+function corregir(){
+let buenas=0;
+preguntas.forEach((p,i)=>{
+let sel=document.querySelector(`input[name="p${i}"]:checked`);
+if(sel && parseInt(sel.value)===p.c) buenas++;
+});
+let nota=Math.round(buenas/preguntas.length*70/10*10)/10;
+document.getElementById("resultado").innerHTML=`¡Tuviste ${buenas} de ${preguntas.length} buenas! 🎉<br>Tu nota es: ${Math.round(buenas/preguntas.length*7*10)/10}`;
+}
+</script>
+</body>
+</html>
